@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.diff text eol=lf
+# Preserve upstream bytes and deliberate whitespace in source and diffs.
+*.ly -text -whitespace
+*.diff -whitespace
+*.pdf binary
+*.png binary
+*.mid binary
