@@ -1,0 +1,4 @@
+interface:
+  display_name: "Score Reflow"
+  short_description: "Make piano scores easier to read and print"
+  default_prompt: "Use $score-reflow to make this piano score easier to read on portrait pages. Preserve the music, choose an appropriate layout method, and show a checked before/after comparison."
