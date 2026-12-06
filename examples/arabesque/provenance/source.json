@@ -1,0 +1,24 @@
+{
+  "title": "l'Arabesque, Op.100 No.2",
+  "composer": "Johann Friedrich Franz Burgmuller (1806-1874)",
+  "typesetter": "Bas Wassink",
+  "upstream_id": "Mutopia-2013/01/12-203",
+  "historical_source": "Collection Litolff, 19th Century",
+  "license_label": "Public Domain (typesetter dedication, not relabeled CC0)",
+  "source_page": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=203",
+  "license_page": "https://www.mutopiaproject.org/legal.html",
+  "pdf_url": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-02/25EF-02-a4.pdf",
+  "notation_source_url": "https://www.mutopiaproject.org/ftp/BurgmullerJFF/O100/25EF-02/25EF-02.ly",
+  "review_date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "fingerprints": {
+    "original.pdf": {
+      "sha256": "38e77d34af818774ff888a7ba64637b8820b0ace4e7ece5aa67c0d157cd2a661",
+      "size": 66907
+    },
+    "original.ly": {
+      "sha256": "9ee203a6c2059700b10d45a7a1fd7a122803793af9a2e328d634bee538819a94",
+      "size": 3921
+    }
+  }
+}
