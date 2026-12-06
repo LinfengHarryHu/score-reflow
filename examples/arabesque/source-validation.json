@@ -1,0 +1,28 @@
+{
+  "lilypond_version": "2.26.0",
+  "source_files_unchanged": true,
+  "source_fingerprints": {
+    "original.pdf": {
+      "sha256": "38e77d34af818774ff888a7ba64637b8820b0ace4e7ece5aa67c0d157cd2a661",
+      "size": 66907,
+      "mtime_ns": 1796543760000000000
+    },
+    "original.ly": {
+      "sha256": "9ee203a6c2059700b10d45a7a1fd7a122803793af9a2e328d634bee538819a94",
+      "size": 3921,
+      "mtime_ns": 1796543760747732900
+    }
+  },
+  "music_definitions_identical": true,
+  "music_definition_sha256": "3a7f8925b49674a02b7a8ca8edc34d37e6dbda7b98c378cd1e58dd2ccc45dbf4",
+  "baseline_and_practice_midi_byte_identical": true,
+  "midi_sha256": "fb47039e87b69ba628bb2aafca412bc58c0be1533cb4ad01a546c79a863e8dd2",
+  "printed_bars": 33,
+  "bars_per_system": 3,
+  "systems_per_page": [
+    4,
+    4,
+    3
+  ],
+  "source_based_reengraving_authorized": true
+}

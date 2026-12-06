@@ -1,0 +1,80 @@
+--- before
++++ after
+@@ -2,8 +2,24 @@
+ % in order to correct a mistake in bar 17
+ 
+ \version "2.26.0"
+-#(set-global-staff-size 16)
++#(set-global-staff-size 21.34)
+ \include "nederlands.ly"
++
++\paper {
++  #(set-paper-size "letter")
++  left-margin = 12\mm
++  right-margin = 12\mm
++  top-margin = 14\mm
++  bottom-margin = 14\mm
++  print-page-number = ##t
++  print-first-page-number = ##t
++  ragged-bottom = ##t
++  ragged-last-bottom = ##t
++  system-system-spacing.basic-distance = #16
++  system-system-spacing.minimum-distance = #12
++  system-system-spacing.padding = #4
++}
++
+ \header {
+   title             = "l'Arabesque"
+   subtitle          = "Arabeske"
+@@ -22,7 +38,7 @@
+   maintainerEmail   = "basvanlola@zonnet.com"
+ 
+  footer = "Mutopia-2013/01/12-203"
+- tagline = \markup { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \concat { \teeny www. \normalsize MutopiaProject \teeny .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \concat { \teeny www. \normalsize LilyPond \teeny .org }} by \concat { \maintainer . } \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details \concat { see: \hspace #0.3 \with-url "http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } } }
++ tagline = \markup \abs-fontsize #8 { \override #'(box-padding . 1.0) \override #'(baseline-skip . 2.7) \box \center-column { \small \line { Sheet music from \with-url "http://www.MutopiaProject.org" \line { \concat { \teeny www. \normalsize MutopiaProject \teeny .org } \hspace #0.5 } • \hspace #0.5 \italic Free to download, with the \italic freedom to distribute, modify and perform. } \line { \small \line { Typeset using \with-url "http://www.LilyPond.org" \line { \concat { \teeny www. \normalsize LilyPond \teeny .org }} by \concat { \maintainer . } \hspace #0.5 Reference: \footer } } \line { \teeny \line { This sheet music has been placed in the public domain by the typesetter, for details \concat { see: \hspace #0.3 \with-url "http://creativecommons.org/licenses/publicdomain" http://creativecommons.org/licenses/publicdomain } } } } }
+ }
+ 
+ Global =  {\key a\minor \time 2/4}
+@@ -137,6 +153,42 @@
+   \set PianoStaff.midiInstrument = "acoustic grand"
+   \set PianoStaff.instrumentName = \markup{\large "2. "}
+   \context Staff = "up" <<
++  \new NullVoice {
++  s2 \noBreak % printed bar 1
++  s2 \noBreak % printed bar 2
++  s2 \break % printed bar 3
++  s2 \noBreak % printed bar 4
++  s2 \noBreak % printed bar 5
++  s2 \break % printed bar 6
++  s2 \noBreak % printed bar 7
++  s2 \noBreak % printed bar 8
++  s2 \break % printed bar 9
++  s2 \noBreak % printed bar 10
++  s2 \noBreak % printed bar 11
++  s2 \pageBreak % printed bar 12
++  s2 \noBreak % printed bar 13
++  s2 \noBreak % printed bar 14
++  s2 \break % printed bar 15
++  s2 \noBreak % printed bar 16
++  s2 \noBreak % printed bar 17
++  s2 \break % printed bar 18
++  s2 \noBreak % printed bar 19
++  s2 \noBreak % printed bar 20
++  s2 \break % printed bar 21
++  s2 \noBreak % printed bar 22
++  s2 \noBreak % printed bar 23
++  s2 \pageBreak % printed bar 24
++  s2 \noBreak % printed bar 25
++  s2 \noBreak % printed bar 26
++  s2 \break % printed bar 27
++  s2 \noBreak % printed bar 28
++  s2 \noBreak % printed bar 29
++  s2 \break % printed bar 30
++  s2 \noBreak % printed bar 31
++  s2 \noBreak % printed bar 32
++  s2  % printed bar 33
++  }
++
+     \Global \clef treble
+     \context Voice=VoiceI \MD
+   >>

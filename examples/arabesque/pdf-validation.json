@@ -1,0 +1,70 @@
+{
+  "paper_pt": [
+    612,
+    792
+  ],
+  "source_system_count": 5,
+  "output_system_count": 11,
+  "source_measures_per_system": [
+    6,
+    7,
+    6,
+    7,
+    7
+  ],
+  "output_measures_per_system": [
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3
+    ]
+  ],
+  "source_and_output_printed_measure_count": [
+    33,
+    33
+  ],
+  "source_A4_staff_mm": 5.623277777777776,
+  "source_Letter_fit_staff_mm": 5.290044925713699,
+  "output_vector_staff_mm": 7.500055555555558,
+  "output_300dpi_staff_mm": [
+    7.492932547270024,
+    7.535295991532486
+  ],
+  "enlargement_percent_vs_original_Letter_fit": 41.77678376793175,
+  "ink_margins_mm_left_top_right_bottom": [
+    [
+      8.720666666666666,
+      13.97,
+      11.937999999999999,
+      13.97
+    ],
+    [
+      8.466666666666667,
+      13.97,
+      11.937999999999999,
+      82.46533333333333
+    ],
+    [
+      8.466666666666667,
+      13.97,
+      10.16,
+      13.97
+    ]
+  ],
+  "output_is_vector": true,
+  "physical_print_test": false,
+  "mode": "Authorized re-engraving from original source; not pixel-preserving PDF crops",
+  "checks_not_proved_by_MIDI": "Fingerings, slurs, text and repeat notation are additionally checked by unchanged music definitions and visual review."
+}
