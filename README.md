@@ -76,7 +76,7 @@ For PDF-only work, `skills/score-reflow/scripts/layout_score.py` accepts a revie
 - The finished vector PDF has 33 written measures, 11 systems, three 612 × 792 pt pages and measured staff heights of 7.49–7.54 mm at 300 DPI.
 - All pages were visually reviewed, including slurs, fingerings, clef changes and repeat endings. Actual minimum ink margin is 8.47 mm, including braces extending beyond the nominal 12 mm staff margin.
 
-Validation records and source diffs are included in the [example](examples/arabesque/README.md). No physical test print has been performed. Print the new PDF on **US Letter, portrait, one page per sheet, Actual Size / 100%**.
+Validation records and source diffs are included verbatim in the [example](examples/arabesque/README.md), with their line endings preserved in Git. No physical test print has been performed. Print the new PDF on **US Letter, portrait, one page per sheet, Actual Size / 100%**.
 
 ## License and roadmap
 

@@ -4,6 +4,8 @@
 
 Implemented: reusable Score Reflow skill; complete-system PDF crop helper; separate source-reflow workflow; public-domain Arabesque example; English and Chinese README; equal-scale before/after preview; source attribution, hashes, music-definition and MIDI checks; independent PDF geometry verification.
 
+Published at [LinfengHarryHu/score-reflow](https://github.com/LinfengHarryHu/score-reflow). The public repository contains the 34 reviewed files; uploaded file contents were checked against the local publication package. Source diffs and validation JSON retain their original line endings to avoid Git-only changes after checkout.
+
 Reviewed example: 33 written measures preserved; three measures per system; 4 / 4 / 3 systems on three Letter portrait pages; approximately 7.50 mm staff height. Original sources stay unchanged. Full visual review is recorded in the example documentation. Physical printing is not yet tested.
 
 The example rebuild is pinned to LilyPond 2.26.0 and tested on Windows with Python 3.12. It is deliberately score-specific. PDF crop coordinates require review. General scan transcription and automatic PDF bar reflow are outside this release.

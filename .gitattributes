@@ -6,7 +6,9 @@
 *.diff text eol=lf
 # Preserve upstream bytes and deliberate whitespace in source and diffs.
 *.ly -text -whitespace
-*.diff -whitespace
+*.diff -text -whitespace
+examples/arabesque/*.json -text
+examples/arabesque/provenance/*.json -text
 *.pdf binary
 *.png binary
 *.mid binary
