@@ -2,11 +2,20 @@
 
 Make piano scores easier to read and print: larger staves, comfortable spacing, and portrait pages that fit your practice routine.
 
-[中文说明](README.zh-CN.md) · [Printable example](examples/arabesque/reflow/arabesque-3bars.pdf) · [Skill instructions](skills/score-reflow/SKILL.md)
+[中文说明](README.zh-CN.md) · [Try the cleaned Liszt PDF](examples/liebestraum-scan/cleaned.pdf) · [Try the reflowed Arabesque PDF](examples/arabesque/reflow/arabesque-3bars.pdf) · [Install](#use-the-skill)
 
 This is an AI-assistant skill with local Python helpers and reproducible examples. It inspects the score, chooses a suitable layout method, and checks the result. It is not a one-click converter for every PDF.
 
 **New in v0.2.0:** optional local background cleanup for old scans, with an unchanged grayscale alternative, protected-ink checks, and a complete Liszt scan example. Cleanup changes background pixels; it does not transcribe notes or repair damaged notation. Both worked examples and their source/validation records are included below.
+
+## Start with a real result
+
+| What makes the score hard to read? | Example | Result at the same Letter page scale |
+| --- | --- | --- |
+| Small notation, crowded lines | [Burgmüller: Arabesque](examples/arabesque/README.md), reflowed from trusted notation source | Staff height 5.29 → 7.50 mm; 1 → 3 pages |
+| Gray paper in an old scan, small notation | [Liszt: Liebestraum No.3](examples/liebestraum-scan/README.md), reviewed image crops with optional cleanup | Staff height 5.13 → 7.47 mm; 6 → 8 pages |
+
+Download a finished PDF to try the result; no installation is needed to view it. To work on your own score, install the skill below and provide the PDF to your assistant. The helpers run locally; your assistant's own file-handling settings still apply.
 
 ## Old scan: original, reflow, cleanup + reflow
 
@@ -36,7 +45,7 @@ The comparison uses equal physical page scales. The original A4 score has 5.62 m
 
 [Original PDF](examples/arabesque/original.pdf) · [New PDF](examples/arabesque/reflow/arabesque-3bars.pdf) · [All pages](examples/arabesque/contact_sheet.png) · [Reproduction and checks](examples/arabesque/README.md)
 
-**Three measures per line is a choice for this example, not a rule for all music.** Four measures, mixed line lengths and phrase-aware breaks are planned improvements. V0.1.0 ships a reviewed three-measure example; it does not yet provide a generic bars-per-line converter.
+**Three measures per line is a choice for this example, not a rule for all music.** Four measures, mixed line lengths and phrase-aware breaks are planned improvements. V0.2.0 includes a reviewed three-measure example; it does not provide a generic bars-per-line converter.
 
 ## How it works
 
@@ -52,11 +61,17 @@ The Arabesque example uses trusted-source reflow from the original LilyPond file
 
 ## Use the skill
 
-Copy `skills/score-reflow/` into your assistant's skills directory, keeping the folder name `score-reflow`. For Codex's default personal directory, use `~/.codex/skills/score-reflow/`. Install the Python requirements into the environment used by your assistant:
+Tested with **Windows and Python 3.12**. Clone this repository, then install the small Python dependency set in the environment used by your assistant:
 
 ```sh
+git clone https://github.com/LinfengHarryHu/score-reflow.git
+cd score-reflow
 python -m pip install -r requirements.txt
 ```
+
+Copy the whole [`skills/score-reflow/`](skills/score-reflow/) folder into your assistant's skills directory, keeping the folder name `score-reflow`. For Codex's default personal directory, use `~/.codex/skills/score-reflow/` (`C:\Users\<you>\.codex\skills\score-reflow\` on Windows). The destination should contain `SKILL.md`, `scripts/` and `references/` directly. If updating an existing installation, back it up first.
+
+**No notation engine is needed for PDF cropping or scan cleanup.** LilyPond is an additional dependency only for the trusted-source Arabesque rebuild. This is an assistant skill plus command-line helpers, not a standalone desktop or iPad app.
 
 Attach your score and ask, for example:
 
@@ -80,7 +95,21 @@ python skills/score-reflow/scripts/layout_score.py build new-cleanup/original-pl
 python skills/score-reflow/scripts/layout_score.py build new-cleanup/cleaned-plan.json cleaned-layout
 ```
 
-## Run the example
+## Reproduce the examples
+
+### Old-scan cleanup: Python only
+
+Choose a new output directory that does not already exist:
+
+```sh
+python examples/liebestraum-scan/build_example.py output/liebestraum-v02
+python examples/liebestraum-scan/verify_example.py output/liebestraum-v02
+python -m unittest discover -s tests -v
+```
+
+This rebuilds both grayscale and cleaned reflows from the six-page source and reviewed masks. A fresh verification run leaves visual review marked as pending: inspect the rendered pages and details before accepting the result. See the [complete scan example](examples/liebestraum-scan/README.md).
+
+### Trusted-source reflow: Python + LilyPond
 
 The reviewed build uses **LilyPond 2.26.0** from the [official distribution](https://lilypond.org/download.html), not bundled here. Tested on Windows with Python 3.12. From the repository root:
 
@@ -95,16 +124,34 @@ For PDF-only work, `skills/score-reflow/scripts/layout_score.py` accepts a revie
 
 ## What was checked
 
+| Check | Arabesque source reflow | Liebestraum scan cleanup + reflow |
+| --- | --- | --- |
+| Content accounting | 33 written measures; 11 new systems | All 30 original systems, in order |
+| Final pages | 3 Letter portrait pages | 8 Letter portrait pages, each mode |
+| Staff height, measured from 300 DPI renders | 7.49–7.54 mm | 7.40–7.60 mm; median 7.47 mm |
+| Preservation evidence | Music definitions and baseline/reflow MIDI equality | Reviewed crop mapping, embedded-image equality and 8,571,773 protected pixels unchanged |
+| Additional review | Every page, including markings at new breaks | Every page plus fine stems, dots, pedal signs and faint-mark details |
+
+These checks have different meanings. MIDI equality does not prove that every printed marking survived; protected-pixel equality does not prove that every faint mark is intact. Both workflows require visual review.
+
+Further Arabesque checks:
+
 - Original PDF and source hashes, sizes and modification times remained unchanged during the build.
 - Musical definitions are identical across original, syntax-converted and reflowed source.
 - Baseline and reflow MIDI files are byte-identical. MIDI alone does not prove visual markings are intact.
 - The finished vector PDF has 33 written measures, 11 systems, three 612 × 792 pt pages and measured staff heights of 7.49–7.54 mm at 300 DPI.
 - All pages were visually reviewed, including slurs, fingerings, clef changes and repeat endings. Actual minimum ink margin is 8.47 mm, including braces extending beyond the nominal 12 mm staff margin.
 
-Validation records and source diffs are included verbatim in the [example](examples/arabesque/README.md), with their line endings preserved in Git. No physical test print has been performed. Print the new PDF on **US Letter, portrait, one page per sheet, Actual Size / 100%**.
+Validation records and source diffs are included verbatim in the [Arabesque example](examples/arabesque/README.md), with their line endings preserved in Git. The scan's measurements are in its [acceptance record](examples/liebestraum-scan/acceptance.json).
+
+## Print and read
+
+Print the finished examples on **US Letter, portrait, one page per sheet, Actual Size / 100%**. Selecting “fit to page” can reduce the measured staff size again. For a different paper size or tablet layout, ask the assistant to make and verify a separate version.
+
+The PDFs can be opened in a PDF reader on an iPad, but physical-print and on-device iPad tests are still outstanding. A page displayed on a smaller screen will not have the same millimetre dimensions as a printed Letter sheet. More readable notation also means more pages and more page turns.
 
 ## License and roadmap
 
-Original code and documentation: [MIT](LICENSE). The example score and its derivatives retain the upstream Public Domain dedication, with [edition-specific attribution](examples/arabesque/LICENSE-SCORE.md). See [third-party notices](THIRD_PARTY_NOTICES.md); freely downloadable scores are not automatically reusable examples.
+Original code and documentation: [MIT](LICENSE). The examples use specifically identified Public Domain editions: [Mutopia / Bas Wassink's Arabesque](examples/arabesque/LICENSE-SCORE.md) and [Kistner [1850] / Juilliard's Liebestraum scan](examples/liebestraum-scan/LICENSE-SCORE.md). Their scores and derived score images are not relicensed as MIT. See [third-party notices](THIRD_PARTY_NOTICES.md); freely downloadable scores are not automatically reusable examples.
 
 Current version: **0.2.0**. Next: more scan examples and faint-mark tests, optional deskew/dewarp evaluation, configurable four-measure layouts, mixed three/four-measure lines, and better page turns. See [progress.md](progress.md).

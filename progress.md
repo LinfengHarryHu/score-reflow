@@ -10,6 +10,8 @@ Acceptance includes full-score PDF checks and targeted tests for detached dots, 
 
 Version 0.2.0 includes the complete source, installable skill directory, both public examples and recorded acceptance results. Publication uses the existing public repository; no cloud processing is required to run cleanup.
 
+Release documentation now provides direct downloads for both examples, a complete clone/install path, separate Python-only and LilyPond reproduction instructions, side-by-side acceptance summaries, and explicit print/tablet limitations. English and Chinese READMEs distinguish local helper processing from the hosting assistant's file-handling settings and separate MIT code licensing from score provenance.
+
 ## 0.1.0 — 2026-12-06
 
 Implemented: reusable Score Reflow skill; complete-system PDF crop helper; separate source-reflow workflow; public-domain Arabesque example; English and Chinese README; equal-scale before/after preview; source attribution, hashes, music-definition and MIDI checks; independent PDF geometry verification.
