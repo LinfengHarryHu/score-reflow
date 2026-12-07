@@ -4,7 +4,19 @@ Make piano scores easier to read and print: larger staves, comfortable spacing, 
 
 [中文说明](README.zh-CN.md) · [Printable example](examples/arabesque/reflow/arabesque-3bars.pdf) · [Skill instructions](skills/score-reflow/SKILL.md)
 
-This is an AI-assistant skill with local Python helpers and a reproducible example. It inspects the score, chooses a suitable layout method, and checks the result. It is not a one-click converter for every PDF.
+This is an AI-assistant skill with local Python helpers and reproducible examples. It inspects the score, chooses a suitable layout method, and checks the result. It is not a one-click converter for every PDF.
+
+**New in v0.2.0:** optional local background cleanup for old scans, with an unchanged grayscale alternative, protected-ink checks, and a complete Liszt scan example. Cleanup changes background pixels; it does not transcribe notes or repair damaged notation. Both worked examples and their source/validation records are included below.
+
+## Old scan: original, reflow, cleanup + reflow
+
+[![Three versions at the same Letter page scale](examples/liebestraum-scan/comparison.png)](examples/liebestraum-scan/comparison.png)
+
+Liszt's *Liebestraum No.3*, Kistner first edition [1850], Juilliard / IMSLP #13549, Public Domain. The untouched six-page scan becomes eight portrait pages: 4 / 4 / 4 / 4 / 4 / 4 / 4 / 2 systems. All 30 systems are retained. Measured staff height increases from about 5.13 mm at Letter fit to 7.47 mm, approximately 45% larger. Both reflow versions have identical geometry.
+
+Background cleanup brightens paper while preserving pixels at or below the selected dark-ink threshold and their immediate neighbourhood. Faint marks still require visual review; dark speckles deliberately remain. Native crop coordinates and assignment masks are reviewed, not automatically inferred.
+
+[Cleaned PDF](examples/liebestraum-scan/cleaned.pdf) · [Reflow without cleanup](examples/liebestraum-scan/reflow-only.pdf) · [Rebuild and acceptance](examples/liebestraum-scan/README.md) · [Source notice](examples/liebestraum-scan/LICENSE-SCORE.md)
 
 ## Before and after
 
@@ -31,11 +43,12 @@ The comparison uses equal physical page scales. The original A4 score has 5.62 m
 | Available input | Method | What is preserved |
 | --- | --- | --- |
 | PDF only | Crop complete systems and place them at an equal scale on new pages | Original vector glyphs or image content; no transcription |
+| Old scan, cleanup requested | Conservatively normalize paper brightness, review details, then reflow reviewed crops | Image geometry and protected dark pixels; faint markings need additional review |
 | Trusted notation source, with user authorization | Adjust page size, staff size and breaks; re-engrave with a notation engine | Musical definitions; glyphs and continuation symbols are regenerated |
 
 Fewer systems per page create more vertical room. They do not automatically make a wide system fit at a larger size. Changing the number of measures per line usually needs notation source: image clustering alone cannot reliably reconstruct slurs, clefs, accidentals and repeat endings at new breaks.
 
-The included example uses the second method, from the original LilyPond source. No OCR, OMR or generative image editing is used.
+The Arabesque example uses trusted-source reflow from the original LilyPond file. The Liszt scan example uses reviewed image crops with optional background cleanup. No OCR, OMR or generative image editing is used.
 
 ## Use the skill
 
@@ -54,6 +67,18 @@ Or, when you have trusted source:
 > Use $score-reflow with this LilyPond source. You may re-engrave it without changing the music. Try three measures per system and a staff height around 7.5 mm.
 
 The skill works in English or Chinese. The detailed agent references are currently in Chinese. The PDF helper requires PyMuPDF and Pillow; the example verifier also uses NumPy. Source reflow additionally requires a suitable notation engine.
+
+For an old scan:
+
+> Use $score-reflow to lighten this old scan's gray paper background and make it easier to read on Letter portrait pages. Keep a version without cleanup and compare fine stems, dots, slurs and pedal markings.
+
+The cleanup helper uses the existing Pillow/NumPy dependencies and runs locally. It accepts an image or a reviewed image-crop plan, never silently rasterizing a vector PDF. See [cleanup options and verification boundaries](skills/score-reflow/references/scan-cleanup.md).
+
+```sh
+python skills/score-reflow/scripts/clean_scan.py plan reviewed-plan.json new-cleanup
+python skills/score-reflow/scripts/layout_score.py build new-cleanup/original-plan.json original-layout
+python skills/score-reflow/scripts/layout_score.py build new-cleanup/cleaned-plan.json cleaned-layout
+```
 
 ## Run the example
 
@@ -82,4 +107,4 @@ Validation records and source diffs are included verbatim in the [example](examp
 
 Original code and documentation: [MIT](LICENSE). The example score and its derivatives retain the upstream Public Domain dedication, with [edition-specific attribution](examples/arabesque/LICENSE-SCORE.md). See [third-party notices](THIRD_PARTY_NOTICES.md); freely downloadable scores are not automatically reusable examples.
 
-Current version: **0.1.0**. Next: configurable four-measure layouts, mixed three/four-measure lines, better phrase and page-turn choices, and more public examples. See [progress.md](progress.md).
+Current version: **0.2.0**. Next: more scan examples and faint-mark tests, optional deskew/dewarp evaluation, configurable four-measure layouts, mixed three/four-measure lines, and better page turns. See [progress.md](progress.md).

@@ -52,10 +52,14 @@ python scripts/layout_score.py build plan.json new-output-directory
 
 此时 `staff_height_native` 单位是**原生像素**。裁切图须为 L 灰度或 RGB，无透明通道，脚本不进行锐化或重采样，直接以无损 PNG 嵌入。路径相对 `plan.json`。源 PDF 仍用于指纹和源页对应校验；系统 PNG 与源图的裁切/墨迹保留关系由制订方案的代理另行核验，脚本不替代该步骤。
 
+用于清理的不规则裁片可额外提供 `cleanup_mask_path`：与图像同尺寸的二值扫描区域掩膜（白色保留区域、黑色人工补白）。布局器忽略此字段；清理器用它排除补白对纸面估计的干扰，并保持补白不变。
+
 统一字体大小的原谱可以给所有系统相同的 `staff_height_native`（经实测的代表值），从而得到一致缩放；不能把小号提示谱表误当作全系统基准。
 
 ## 输出及验证边界
 
 输出 `score.pdf`、`preview_p1.png`、全部 300 DPI 单页 PNG、`contact_sheet.png`、`verification.json`。
+
+v0.2 的 `clean_scan.py plan` 能从已审核的 image 方案产生原图/清理两套方案。布局几何不变，`processing` 元数据会写入验证报告；清理模式的 PDF 元数据明确标记背景已处理，不宣称原像素不变。详见 [scan-cleanup.md](scan-cleanup.md)。
 
 助手检查源图/裁切后才应执行 build；生成后仍要独立检测最终谱高和系统数，视觉检查所有页面，再写简洁交付报告。`verification.json` 的 `nominal_staff_mm` 是输入计划推算的目标值，**不是成品独立实测值**；`placed_system_count` 是放置数量，**不是音乐内容完整性证明**。脚本明确列出尚需检查的事项，防止将布局生成误报为全部验收通过。

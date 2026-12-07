@@ -202,8 +202,10 @@ def build(plan_path, outdir):
         require(doc[source_index].rotation == 0 and doc[source_index].rect.contains(clip),
                 "Decoration needs unrotated source and in-page clip")
         output[pn-1].show_pdf_page(rect, doc, source_index, clip=clip, keep_proportion=True)
-    output.set_metadata({"title": plan.get("title", "Piano score print layout"),
-                         "subject": "Original score excerpts; print actual size 100%"})
+    processing = plan.get("processing", {"mode": "original_excerpts", "cleanup_applied": False})
+    subject = ("Background-cleaned scan excerpts; review against original; print actual size 100%"
+               if processing.get("cleanup_applied") else "Original score excerpts; print actual size 100%")
+    output.set_metadata({"title": plan.get("title", "Piano score print layout"), "subject": subject})
     output.save(outdir / "score.pdf", garbage=4, deflate=True)
     output.close()
     final = fitz.open(outdir / "score.pdf")
@@ -238,6 +240,7 @@ def build(plan_path, outdir):
               "systems_per_page": [len(group) for group in groups],
               "page_pt": [width, height], "preview_dpi": 300,
               "gap_mm": gap/MM, "placements": placements, "image_inputs": assets,
+              "processing": processing,
               "still_required": ["Visual review of every page and crop edges",
                                  "Independent source/output system count",
                                  "Measured staff height from final render",

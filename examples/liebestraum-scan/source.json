@@ -1,0 +1,41 @@
+{
+  "title": "Liebestraume, S.541, first edition",
+  "composer": "Franz Liszt",
+  "publisher": "Fr. Kistner, Leipzig",
+  "date_as_catalogued": "n.d.[1850]",
+  "plate": "1751",
+  "collection": "Ruth Dana Collection of Liszt Editions, Juilliard",
+  "imslp_id": "13549",
+  "license_label": "Public Domain",
+  "source_page": "https://imslp.org/wiki/Liebestr%C3%A4ume_(Liszt,_Franz)",
+  "download_url": "https://s9.imslp.org/files/imglnks/usimg/6/63/IMSLP13549-Liszt_-_S541_Liebestraume_(kistner_1st_ed).pdf",
+  "access_date": "2026-12-06",
+  "original_pages": 21,
+  "no3_extraction_original_pdf_pages_1based": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "no3_printed_pages": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "music_image_processing": "None; PDF page extraction and aspect-preserving preview render only",
+  "files": {
+    "liszt-kistner-1850.pdf": {
+      "size": 32386256,
+      "sha256": "459d0ebb1d205c2605147877475cd59cb6b60b495b54a14082acf32a634a6de1"
+    },
+    "liszt-kistner-1850-no3-original.pdf": {
+      "size": 9525974,
+      "sha256": "ed89ebffe6d78a6e8cc55a24eb18beaa8054d180356604d0f90b2f64b67de115"
+    }
+  }
+}

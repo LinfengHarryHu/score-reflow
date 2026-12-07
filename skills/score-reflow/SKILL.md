@@ -1,6 +1,6 @@
 ---
 name: score-reflow
-description: "Make piano scores easier to print and read: preserve PDF excerpts, or reflow trusted notation source when authorized, with portrait pages, larger staves, and requested systems or measures per line. Use for 乐谱打印太小、竖版、一页四行、每行三小节、重新分页. Preserve musical content; no automatic transcription or general printer repair."
+description: "Make piano scores easier to print and read: portrait reflow, larger staves, and optional conservative background cleanup for old scans; use trusted notation source for new measure breaks when authorized. Use for 乐谱打印太小、一页四行、老谱灰底、扫描谱清理、每行三小节. No automatic transcription or general printer repair."
 ---
 
 # Score Reflow
@@ -26,15 +26,23 @@ description: "Make piano scores easier to print and read: preserve PDF excerpts,
 
 ## 保留原内容，选择处理方式
 
-有两种模式，不混淆其保证：**PDF 裁片模式**保留原图/矢量字形；**已授权的原始乐谱重排模式**保留音乐定义，允许字形和跨行符号重新排版。用户要求改变每行小节数，且已允许使用原始乐谱文件重排时，优先考虑后者，阅读 [references/source-reflow.md](references/source-reflow.md)。根据当前用户的请求和已有授权选择路线；此前已明确允许时无需重复询问，不能从示例的授权推断其他用户也允许重新生成。没有可核实原始文件时，不擅自改用 OMR。
+区分三条路线的保证：**原图裁片模式**保留原图/矢量字形；**扫描清理后裁片模式**改变纸面灰度但保留几何位置，需另行检查浅色音乐标记；**已授权的原始乐谱重排模式**保留音乐定义，允许字形和跨行符号重新排版。用户要求改变每行小节数，且已允许使用原始乐谱文件重排时，优先考虑后者，阅读 [references/source-reflow.md](references/source-reflow.md)。根据当前用户的请求和已有授权选择路线；此前已明确允许时无需重复询问，不能从示例的授权推断其他用户也允许重新生成。没有可核实原始文件时，不擅自改用 OMR。
 
 - **矢量 PDF**：首选 `show_pdf_page(..., clip=...)` 等比放置原页面片段，保留原字体和矢量音符。不要先栅格化再假称提高了清晰度。
 - **扫描/位图 PDF**：优先提取原生位图，灰度化后在原生坐标裁切。保持系统内部各像素的相对位置。记录真实有效 DPI 和输出采样倍率。
 - 混合页、遮盖、旋转图像或软蒙版需要确认最终可见合成效果，不能只提取底图而丢掉覆盖的文字。
-- PDF 裁片模式不重新打谱、不用 OCR/OMR 重建、不生成/修补音符、不做横纵独立拉伸。不以默认锐化、二值化或去水印改变原图。已授权的源码重排模式遵循原始音乐定义不变的独立验收规则。
+- PDF 裁片模式不重新打谱、不用 OCR/OMR 重建、不生成/修补音符、不做横纵独立拉伸。不以默认锐化、二值化或去水印改变原图。用户要求清理灰底或阴影时使用下述可选清理路线；已授权的源码重排模式遵循原始音乐定义不变的独立验收规则。
 - 对系统的音符、谱线、连音线、力度、踏板、指法、表情、段落标记、拍号等整体保留。标题、作曲/改编署名和版权行也应保留；旧页码可替换为新页码。
 
 详细裁切与尺寸方法见 [references/layout-and-validation.md](references/layout-and-validation.md)。开始编程裁切或面对交错批注时阅读。
+
+## 可选：老扫描谱背景清理（v0.2）
+
+仅在用户希望改善灰底、纸面阴影或清理扫描稿时启用，普通换行/放大任务保持原图模式。先读 [references/scan-cleanup.md](references/scan-cleanup.md)，再使用 [scripts/clean_scan.py](scripts/clean_scan.py)。它处理原生灰度/RGB 图像或已经审阅的 image 裁片方案，不自动识别系统、不把矢量 PDF 转成位图。
+
+默认保留原图灰度版与清理版，分别重排，并提供同尺寸对照及细节检查图。清理只做温和的背景亮度校正；不删除连通小点、不补画缺损、不拉直弯曲页。较深像素及其邻域保持不变的程序检查，不能替代浅色符号的视觉验收，不能宣称全部像素保真。
+
+裁切检查必须基于原稿。细符干所在行的黑像素可能极少；行投影阈值不能证明裁切完整。检查未分配墨迹和上下边缘，必要时使用人工审核的分区掩膜。
 
 ## 设计与生成
 
